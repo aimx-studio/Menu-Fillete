@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Filette — Hamburguesas & Carnes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<div class="header">
+  <div class="logo-wrap">
+    <img src="logo.jpg" alt="Filette" class="logo-img">
+    <div class="logo-badge">🔥 Online</div>
+  </div>
+  <div class="header-brand">
+    Filette
+    <span>Hamburguesas &amp; Carnes</span>
+  </div>
+  <div class="header-strip">
+    <p>Menú Digital · Pedido Directo</p>
+  </div>
+</div>
+
+<form id="pedidoForm" onsubmit="enviarPedido(event)">
+
+  <!-- ═══ HAMBURGUESAS ═══ -->
+  <div class="cat-block" id="cat-burgers">
+    <div class="cat-header" onclick="toggleCat('cat-burgers')">
+      <span class="cat-icon">🍔</span>
+      <div>
+        <div class="cat-title">Hamburguesas</div>
+        <div class="cat-sub-label">Carne 100% artesanal</div>
+      </div>
+      <div class="cat-chevron">▼</div>
+    </div>
+    <div class="items-wrap" id="wrap-cat-burgers">
+
+      <div class="item">
+        <div class="item-row">
+          <label class="item-name"><input type="checkbox" class="item-check check-plato" name="ChessoBurger" value="Cheesso Burger" onchange="toggleQty(this);toggleDesc(this)"> Cheesso Burger</label>
+          <span class="item-price">$39.900</span>
+          <input type="number" class="item-qty cantidad" name="ChessoBurgerCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="item-desc">3 Carnes de res + Tocineta + Queso Americano + Q. Cheddar + Cebolla Caramelizada</div>
+      </div>
+
+      <div class="item">
+        <div class="item-row">
+          <label class="item-name"><input type="checkbox" class="item-check check-plato" name="DulceTentacion" value="Dulce Tentación" onchange="toggleQty(this);toggleDesc(this)"> Dulce Tentación</label>
+          <span class="item-price">$31.900</span>
+          <input type="number" class="item-qty cantidad" name="DulceTentacionCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="item-desc">2 Res + Pimientos asados + Vegetales + 2 Tocinetas + Cebolla caramelizada + S. Pepinillos + Q. Americano</div>
+      </div>
+
+      <div class="item">
+        <div class="item-row">
+          <label class="item-name"><input type="checkbox" class="item-check check-plato" name="Barbacoa" value="Barbacoa (BBQ)" onchange="toggleQty(this);toggleDesc(this)"> Barbacoa (BBQ)</label>
+          <span class="item-price">$26.900</span>
+          <input type="number" class="item-qty cantidad" name="BarbacoaCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="item-desc">C. Res + Tocineta + Costillas BBQ + Cebolla frita + Queso D.C. + Vegetales</div>
+      </div>
+
+      <div class="item">
+        <div class="item-row">
+          <label class="item-name"><input type="checkbox" class="item-check check-plato" name="MazorcadaRes" value="Mazorcada de Res" onchange="toggleQty(this);toggleDesc(this)"> Mazorcada de Res</label>
+          <span class="item-price">$23.900</span>
+          <input type="number" class="item-qty cantidad" name="MazorcadaResCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="item-desc">Carne de res + Maíz tierno + Papa chip + Jamón premium + Queso + Lechuga</div>
+      </div>
+
+      <div class="item">
+        <div class="item-row">
+          <label class="item-name"><input type="checkbox" class="item-check check-plato" name="Mexicana" value="Mexicana" onchange="toggleQty(this);toggleDesc(this)"> Mexicana</label>
+          <span class="item-price">$22.900</span>
+          <input type="number" class="item-qty cantidad" name="MexicanaCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="item-desc">C. de res + Chile con carne + Jalapeños + Tomate + Lechuga + Guacamole + Queso + Vegetales</div>
+      </div>
+
+      <div class="item">
+        <div class="item-row">
+          <label class="item-name"><input type="checkbox" class="item-check check-plato" name="Colombianisima" value="Colombianísima" onchange="toggleQty(this);toggleDesc(this)"> Colombianísima</label>
+          <span class="item-price">$22.900</span>
+          <input type="number" class="item-qty cantidad" name="ColombianisimaCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="item-desc">C. Res + Mix de Hogao de la casa + Maíz tierno + Queso + Chorizo P/</div>
+      </div>
+
+      <div class="item">
+        <div class="item-row">
+          <label class="item-name"><input type="checkbox" class="item-check check-plato" name="FiletisimaRes" value="Filetísima de Res" onchange="toggleQty(this);toggleDesc(this)"> Filetísima de Res</label>
+          <span class="item-price">$23.900</span>
+          <input type="number" class="item-qty cantidad" name="FiletisimaResCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="item-desc">Carne de res + Champiñón + Queso + Tocineta + Vegetales</div>
+      </div>
+
+      <div class="item">
+        <div class="item-row">
+          <label class="item-name"><input type="checkbox" class="item-check check-plato" name="DobleCarne" value="Doble Carne" onchange="toggleQty(this);toggleDesc(this)"> Doble Carne</label>
+          <span class="item-price">$23.900</span>
+          <input type="number" class="item-qty cantidad" name="DobleCarneCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="item-desc">2 Carnes de res + 2 Quesos + Lechuga + Cebolla</div>
+      </div>
+
+      <div class="item">
+        <div class="item-row">
+          <label class="item-name"><input type="checkbox" class="item-check check-plato" name="ClasicaRes" value="Clásica de Res" onchange="toggleQty(this);toggleDesc(this)"> Clásica de Res</label>
+          <span class="item-price">$17.900</span>
+          <input type="number" class="item-qty cantidad" name="ClasicaResCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="item-desc">Carne de res + Queso + Vegetales</div>
+      </div>
+
+      <div class="item">
+        <div class="item-row">
+          <label class="item-name"><input type="checkbox" class="item-check check-plato" name="Mixta" value="Mixta" onchange="toggleQty(this);toggleDesc(this)"> Mixta</label>
+          <span class="item-price">$24.900</span>
+          <input type="number" class="item-qty cantidad" name="MixtaCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="item-desc">C. de res + Pollo desmenuzado + Queso + Tocineta + Vegetales</div>
+      </div>
+
+      <div class="item">
+        <div class="item-row">
+          <label class="item-name"><input type="checkbox" class="item-check check-plato" name="MiniHamburguesas" value="X2 Mini Hamburguesas" onchange="toggleQty(this);toggleDesc(this)"> X2 Mini Hamburguesas</label>
+          <span class="item-price">$16.900</span>
+          <input type="number" class="item-qty cantidad" name="MiniHamburguesasCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="item-desc">Carne + Queso + Cebolla + Tomate + Lechuga</div>
+      </div>
+
+      <div class="item">
+        <div class="item-row">
+          <label class="item-name"><input type="checkbox" class="item-check check-plato" name="SencillaPollo" value="Sencilla de Pollo" onchange="toggleQty(this);toggleDesc(this)"> Sencilla de Pollo</label>
+          <span class="item-price">$16.900</span>
+          <input type="number" class="item-qty cantidad" name="SencillaPolloCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="item-desc">Pollo dorado + Queso + Tomate + Lechuga + Cebolla asada</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══ CARNES ═══ -->
+  <div class="cat-block" id="cat-carnes">
+    <div class="cat-header" onclick="toggleCat('cat-carnes')">
+      <span class="cat-icon">🥩</span>
+      <div>
+        <div class="cat-title">Carnes</div>
+        <div class="cat-sub-label">Tiernas &amp; sabrosas, por especialistas</div>
+      </div>
+      <div class="cat-chevron">▼</div>
+    </div>
+    <div class="items-wrap" id="wrap-cat-carnes">
+
+      <div class="item">
+        <div class="item-row">
+          <label class="item-name"><input type="checkbox" class="item-check check-plato" name="Pechuga" value="Pechuga" onchange="toggleQty(this);toggleDesc(this)"> Pechuga</label>
+          <span class="item-price">$32.900</span>
+          <input type="number" class="item-qty cantidad" name="PechugaCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="item-desc">P. de pollo + Mix de fritos + Porción de ensalada</div>
+      </div>
+
+      <div class="item">
+        <div class="item-row">
+          <label class="item-name"><input type="checkbox" class="item-check check-plato" name="CostillasBBQ" value="Costillas BBQ" onchange="toggleQty(this);toggleDesc(this)"> Costillas BBQ</label>
+          <span class="item-price">$37.900</span>
+          <input type="number" class="item-qty cantidad" name="CostillasBBQCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="item-desc">Costillas BBQ + Mix de fritos + Porción de ensalada + Salsa Barbacoa</div>
+      </div>
+
+      <div class="item">
+        <div class="item-row">
+          <label class="item-name"><input type="checkbox" class="item-check check-plato" name="Trucha" value="Trucha" onchange="toggleQty(this);toggleDesc(this)"> Trucha</label>
+          <span class="item-price">$31.900</span>
+          <input type="number" class="item-qty cantidad" name="TruchaCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="item-desc">Trucha + Mix de fritos + Porción de ensalada</div>
+      </div>
+
+      <div class="item">
+        <div class="item-row">
+          <label class="item-name"><input type="checkbox" class="item-check check-plato" name="PechugaSalsa" value="Pechuga en Salsa" onchange="toggleQty(this);toggleDesc(this)"> Pechuga en Salsa</label>
+          <span class="item-price">$42.900</span>
+          <input type="number" class="item-qty cantidad" name="PechugaSalsaCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="item-desc">P. de pollo + Salsa de champiñones + Mix de fritos + Porción de ensalada + Salsa de la casa</div>
+      </div>
+
+      <div class="item">
+        <div class="item-row">
+          <label class="item-name"><input type="checkbox" class="item-check check-plato" name="Miniparrillada" value="Miniparrillada" onchange="toggleQty(this);toggleDesc(this)"> Miniparrillada</label>
+          <span class="item-price">$24.900</span>
+          <input type="number" class="item-qty cantidad" name="MiniparrilladaCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="item-desc">Mix de carnes (Res + Pechuga + Queso + Chorizo) + Chile con carne + Papa criolla + Patacón + Yuca</div>
+      </div>
+
+      <div class="item">
+        <div class="item-row">
+          <label class="item-name"><input type="checkbox" class="item-check check-plato" name="TruchaHawaiana" value="Trucha Hawaiana" onchange="toggleQty(this);toggleDesc(this)"> Trucha Hawaiana</label>
+          <span class="item-price">$41.900</span>
+          <input type="number" class="item-qty cantidad" name="TruchaHawaianaCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="item-desc">Trucha + Mix de fritos + Porción de ensalada</div>
+      </div>
+
+      <div class="item">
+        <div class="item-row">
+          <label class="item-name"><input type="checkbox" class="item-check check-plato" name="Parrillada" value="Parrillada" onchange="toggleQty(this);toggleDesc(this)"> Parrillada</label>
+          <span class="item-price">$40.900</span>
+          <input type="number" class="item-qty cantidad" name="ParrilladaCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="item-desc">Mix de carnes (Res + Pechuga + Cerdo + Chorizo) + Patacón + Yuca + Papa criolla + Papa francesa</div>
+      </div>
+
+      <div class="item">
+        <div class="item-row">
+          <label class="item-name"><input type="checkbox" class="item-check check-plato" name="Churrasco" value="Churrasco" onchange="toggleQty(this);toggleDesc(this)"> Churrasco</label>
+          <span class="item-price">$45.000</span>
+          <input type="number" class="item-qty cantidad" name="ChurrascoCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="item-desc">Churrasco premium + Mix de fritos + Porción de ensalada + Chimichurri</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══ TACOS ═══ -->
+  <div class="cat-block" id="cat-tacos">
+    <div class="cat-header" onclick="toggleCat('cat-tacos')">
+      <span class="cat-icon">🌮</span>
+      <div>
+        <div class="cat-title">Tacos Especiales</div>
+        <div class="cat-sub-label">Nuestra línea de tacos</div>
+      </div>
+      <div class="cat-chevron">▼</div>
+    </div>
+    <div class="items-wrap" id="wrap-cat-tacos">
+
+      <div class="item">
+        <div class="item-row">
+          <label class="item-name"><input type="checkbox" class="item-check check-plato" name="TacoMixto" value="Taco Mixto" onchange="toggleQty(this);toggleDesc(this)"> Taco Mixto</label>
+          <span class="item-price">$21.900</span>
+          <input type="number" class="item-qty cantidad" name="TacoMixtoCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="item-desc">Tortilla + Carne molida + Pollo desmenuzado + Queso + Porción de Papa</div>
+      </div>
+
+      <div class="item">
+        <div class="item-row">
+          <label class="item-name"><input type="checkbox" class="item-check check-plato" name="TacoLeo" value="Taco Leo" onchange="toggleQty(this);toggleDesc(this)"> Taco Leo</label>
+          <span class="item-price">$27.900</span>
+          <input type="number" class="item-qty cantidad" name="TacoLeoCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="item-desc">Tortillas + Mix de carnes julianas + Queso + Chile con carne + Papa francesa + Vegetales + Salsa de la casa</div>
+      </div>
+
+      <div class="item">
+        <div class="item-row">
+          <label class="item-name"><input type="checkbox" class="item-check check-plato" name="TacoFilette" value="Taco Filette" onchange="toggleQty(this);toggleDesc(this)"> Taco Filette</label>
+          <span class="item-price">$25.900</span>
+          <input type="number" class="item-qty cantidad" name="TacoFiletteCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="item-desc">Tortilla + Carne molida + Queso + Pollo + Tocineta + Champiñones + Porción de Papa</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══ ENSALADAS ═══ -->
+  <div class="cat-block" id="cat-ensaladas">
+    <div class="cat-header" onclick="toggleCat('cat-ensaladas')">
+      <span class="cat-icon">🥗</span>
+      <div>
+        <div class="cat-title">Ensaladas</div>
+        <div class="cat-sub-label">Exquisitamente saludables</div>
+      </div>
+      <div class="cat-chevron">▼</div>
+    </div>
+    <div class="items-wrap" id="wrap-cat-ensaladas">
+
+      <div class="item">
+        <div class="item-row">
+          <label class="item-name"><input type="checkbox" class="item-check check-plato" name="Mediterranea" value="Ensalada Mediterránea" onchange="toggleQty(this);toggleDesc(this)"> Mediterránea</label>
+          <span class="item-price">$21.900</span>
+          <input type="number" class="item-qty cantidad" name="MediterraneaCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="item-desc">Pollo en trozos + Aguacate + Tomate + Cebolla + Lechuga + Queso parmesano + Salsa de la casa</div>
+      </div>
+
+      <div class="item">
+        <div class="item-row">
+          <label class="item-name"><input type="checkbox" class="item-check check-plato" name="EnsaladaFilette" value="Ensalada Filette" onchange="toggleQty(this);toggleDesc(this)"> Ensalada Filette</label>
+          <span class="item-price">$25.900</span>
+          <input type="number" class="item-qty cantidad" name="EnsaladaFiletteCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="item-desc">Pollo + Aguacate + Huevo + Lechuga + Maíz tierno + Queso tisano + Cebolla deshidratada + Salsa pepinillos</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══ HOT DOGS ═══ -->
+  <div class="cat-block" id="cat-hotdogs">
+    <div class="cat-header" onclick="toggleCat('cat-hotdogs')">
+      <span class="cat-icon">🌭</span>
+      <div>
+        <div class="cat-title">Hot Dogs</div>
+        <div class="cat-sub-label">Con nuestro toque auténtico</div>
+      </div>
+      <div class="cat-chevron">▼</div>
+    </div>
+    <div class="items-wrap" id="wrap-cat-hotdogs">
+
+      <div class="item">
+        <div class="item-row">
+          <label class="item-name"><input type="checkbox" class="item-check check-plato" name="FiletteEspecial" value="P. Filette Especial" onchange="toggleQty(this);toggleDesc(this)"> P. Filette Especial</label>
+          <span class="item-price">$26.900</span>
+          <input type="number" class="item-qty cantidad" name="FiletteEspecialCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="item-desc">Salchicha P. + Pollo dorado + Carne molida + Champiñones + Queso + Papa Chip + Tocineta</div>
+      </div>
+
+      <div class="item">
+        <div class="item-row">
+          <label class="item-name"><input type="checkbox" class="item-check check-plato" name="PerroAmericano" value="Perro Americano" onchange="toggleQty(this);toggleDesc(this)"> Perro Americano</label>
+          <span class="item-price">$16.900</span>
+          <input type="number" class="item-qty cantidad" name="PerroAmericanoCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="item-desc">Pan + Salchicha P. + Queso + Papa Chip + Tocineta premium + Cebolla + Salsas</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══ SALCHIPAPAS ═══ -->
+  <div class="cat-block" id="cat-salchipapas">
+    <div class="cat-header" onclick="toggleCat('cat-salchipapas')">
+      <span class="cat-icon">🍟</span>
+      <div>
+        <div class="cat-title">Salchipapas</div>
+        <div class="cat-sub-label">Pa' picar y compartir</div>
+      </div>
+      <div class="cat-chevron">▼</div>
+    </div>
+    <div class="items-wrap" id="wrap-cat-salchipapas">
+
+      <div class="item">
+        <div class="item-row">
+          <label class="item-name"><input type="checkbox" class="item-check check-plato" name="SalchipapaCasa" value="S/Chipapa de la Casa" onchange="toggleQty(this);toggleDesc(this)"> S/Chipapa de la Casa</label>
+          <span class="item-price">$29.900</span>
+          <input type="number" class="item-qty cantidad" name="SalchipapaCasaCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="item-desc">Salchicha premium + Pollo dorado + Chorizo premium + Papa a la francesa + Salsa de la casa</div>
+      </div>
+
+      <div class="item">
+        <div class="item-row">
+          <label class="item-name"><input type="checkbox" class="item-check check-plato" name="SalchipapaAmericano" value="S/Chipapa Americano" onchange="toggleQty(this);toggleDesc(this)"> S/Chipapa Americano</label>
+          <span class="item-price">$16.900</span>
+          <input type="number" class="item-qty cantidad" name="SalchipapaAmericanoCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="item-desc">Salchicha premium + Papa a la francesa + Queso + Salsa de la casa</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══ ACOMPAÑAMIENTOS ═══ -->
+  <div class="cat-block" id="cat-acomp">
+    <div class="cat-header" onclick="toggleCat('cat-acomp')">
+      <span class="cat-icon">🥔</span>
+      <div>
+        <div class="cat-title">Acompañamientos</div>
+        <div class="cat-sub-label">Para hamburguesas &amp; carnes</div>
+      </div>
+      <div class="cat-chevron">▼</div>
+    </div>
+    <div class="items-wrap" id="wrap-cat-acomp">
+
+      <div class="item">
+        <div class="item-row">
+          <label class="item-name"><input type="checkbox" class="item-check check-plato" name="PapaEnCasco" value="Papa en Casco" onchange="toggleQty(this);toggleDesc(this)"> Papa en Casco</label>
+          <span class="item-price">$7.900</span>
+          <input type="number" class="item-qty cantidad" name="PapaEnCascoCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="item-desc">Porción</div>
+      </div>
+
+      <div class="item">
+        <div class="item-row">
+          <label class="item-name"><input type="checkbox" class="item-check check-plato" name="PapaCriolla" value="Papa Criolla" onchange="toggleQty(this);toggleDesc(this)"> Papa Criolla</label>
+          <span class="item-price">$6.900</span>
+          <input type="number" class="item-qty cantidad" name="PapaCriollaCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="item-desc">Porción</div>
+      </div>
+
+      <div class="item">
+        <div class="item-row">
+          <label class="item-name"><input type="checkbox" class="item-check check-plato" name="ArosCebolla" value="Aros de Cebolla" onchange="toggleQty(this);toggleDesc(this)"> Aros de Cebolla</label>
+          <span class="item-price">$8.900</span>
+          <input type="number" class="item-qty cantidad" name="ArosCebollaCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="item-desc">6 unidades</div>
+      </div>
+
+      <div class="item">
+        <div class="item-row">
+          <label class="item-name"><input type="checkbox" class="item-check check-plato" name="PapaFrancesa" value="Papa Francesa" onchange="toggleQty(this);toggleDesc(this)"> Papa Francesa</label>
+          <span class="item-price">$5.900</span>
+          <input type="number" class="item-qty cantidad" name="PapaFrancesaCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="item-desc">Porción</div>
+      </div>
+
+      <div class="item">
+        <div class="item-row">
+          <label class="item-name"><input type="checkbox" class="item-check check-plato" name="Patacon" value="Patacón" onchange="toggleQty(this);toggleDesc(this)"> Patacón</label>
+          <span class="item-price">$6.900</span>
+          <input type="number" class="item-qty cantidad" name="PataconCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="item-desc">Porción</div>
+      </div>
+
+      <div class="item">
+        <div class="item-row">
+          <label class="item-name"><input type="checkbox" class="item-check check-plato" name="Yuca" value="Yuca" onchange="toggleQty(this);toggleDesc(this)"> Yuca</label>
+          <span class="item-price">$6.900</span>
+          <input type="number" class="item-qty cantidad" name="YucaCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="item-desc">Porción</div>
+      </div>
+
+      <div class="item">
+        <div class="item-row">
+          <label class="item-name"><input type="checkbox" class="item-check check-plato" name="ComboFrancesa" value="¡Combo! Papa Francesa + Gaseosa 400ml" onchange="toggleQty(this);toggleDesc(this)"> ¡COMBO! Papa Francesa + Gaseosa <span class="badge-combo">COMBO</span></label>
+          <span class="item-price">$9.800</span>
+          <input type="number" class="item-qty cantidad" name="ComboFrancesaCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="item-desc">Papa francesa + Gaseosa 400ml</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══ ADICIONES ═══ -->
+  <div class="cat-block" id="cat-adiciones">
+    <div class="cat-header" onclick="toggleCat('cat-adiciones')">
+      <span class="cat-icon">🧀</span>
+      <div>
+        <div class="cat-title">Adiciones</div>
+        <div class="cat-sub-label">Para combinar con tus hamburguesas</div>
+      </div>
+      <div class="cat-chevron">▼</div>
+    </div>
+    <div class="items-wrap" id="wrap-cat-adiciones">
+
+      <div class="item">
+        <div class="item-row">
+          <label class="item-name"><input type="checkbox" class="item-check check-plato" name="Champinones" value="Champiñones" onchange="toggleQty(this);toggleDesc(this)"> Champiñones</label>
+          <span class="item-price">$5.000</span>
+          <input type="number" class="item-qty cantidad" name="ChampiñonesCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="item-row">
+          <label class="item-name"><input type="checkbox" class="item-check check-plato" name="MaizTierno" value="Maíz Tierno" onchange="toggleQty(this);toggleDesc(this)"> Maíz Tierno</label>
+          <span class="item-price">$3.500</span>
+          <input type="number" class="item-qty cantidad" name="MaizTiernoCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="item-row">
+          <label class="item-name"><input type="checkbox" class="item-check check-plato" name="ChileConCarne" value="Chile con Carne" onchange="toggleQty(this);toggleDesc(this)"> Chile con Carne</label>
+          <span class="item-price">$4.500</span>
+          <input type="number" class="item-qty cantidad" name="ChileConCarneCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="item-row">
+          <label class="item-name"><input type="checkbox" class="item-check check-plato" name="Tocineta" value="Tocineta" onchange="toggleQty(this);toggleDesc(this)"> Tocineta</label>
+          <span class="item-price">$4.500</span>
+          <input type="number" class="item-qty cantidad" name="TocinetaCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="item-row">
+          <label class="item-name"><input type="checkbox" class="item-check check-plato" name="Guacamole" value="Guacamole" onchange="toggleQty(this);toggleDesc(this)"> Guacamole</label>
+          <span class="item-price">$4.000</span>
+          <input type="number" class="item-qty cantidad" name="GuacamoleCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="item-row">
+          <label class="item-name"><input type="checkbox" class="item-check check-plato" name="QuesoCheddar" value="Queso Cheddar" onchange="toggleQty(this);toggleDesc(this)"> Queso Cheddar</label>
+          <span class="item-price">$4.000</span>
+          <input type="number" class="item-qty cantidad" name="QuesoCheddarCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══ BEBIDAS ═══ -->
+  <div class="cat-block" id="cat-bebidas">
+    <div class="cat-header" onclick="toggleCat('cat-bebidas')">
+      <span class="cat-icon">🥤</span>
+      <div>
+        <div class="cat-title">Bebidas Naturales</div>
+        <div class="cat-sub-label">Diversión en cada bebida</div>
+      </div>
+      <div class="cat-chevron">▼</div>
+    </div>
+    <div class="items-wrap" id="wrap-cat-bebidas">
+
+      <div class="item">
+        <div class="item-row">
+          <label class="item-name"><input type="checkbox" class="item-check check-plato" name="Cerezada" value="Cerezada" onchange="toggleQty(this);toggleDesc(this)"> Cerezada (Rojo intenso)</label>
+          <span class="item-price">$8.900</span>
+          <input type="number" class="item-qty cantidad" name="CerezadaCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="item-desc">En agua</div>
+      </div>
+
+      <div class="item">
+        <div class="item-row">
+          <label class="item-name"><input type="checkbox" class="item-check check-plato" name="Mandarinada" value="Mandarinada" onchange="toggleQty(this);toggleDesc(this)"> Mandarinada (Dulcemente refrescante)</label>
+          <span class="item-price">$6.900</span>
+          <input type="number" class="item-qty cantidad" name="MandarinادaCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="item-desc">En agua</div>
+      </div>
+
+      <div class="item">
+        <div class="item-row">
+          <label class="item-name"><input type="checkbox" class="item-check check-plato" name="Limonada" value="Limonada" onchange="toggleQty(this);toggleDesc(this)"> Limonada (La de siempre)</label>
+          <span class="item-price">$6.900</span>
+          <input type="number" class="item-qty cantidad" name="LimonadaCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="item-desc">En agua</div>
+      </div>
+
+      <div class="item">
+        <div class="item-row">
+          <label class="item-name"><input type="checkbox" class="item-check check-plato" name="JugoAgua" value="Jugo en Agua" onchange="toggleQty(this);toggleDesc(this)"> Jugo en Agua</label>
+          <span class="item-price">$7.900</span>
+          <input type="number" class="item-qty cantidad" name="JugoAguaCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="item-desc">Nutritivo y delicioso</div>
+      </div>
+
+      <div class="item">
+        <div class="item-row">
+          <label class="item-name"><input type="checkbox" class="item-check check-plato" name="JugoLeche" value="Jugo en Leche" onchange="toggleQty(this);toggleDesc(this)"> Jugo en Leche</label>
+          <span class="item-price">$9.900</span>
+          <input type="number" class="item-qty cantidad" name="JugoLecheCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="item-desc">Cremoso y divertido — En leche</div>
+      </div>
+
+      <div class="item">
+        <div class="item-row">
+          <label class="item-name"><input type="checkbox" class="item-check check-plato" name="Malteada" value="Malteada" onchange="toggleQty(this);toggleDesc(this)"> Malteada (Explosión de sabor)</label>
+          <span class="item-price">$14.900</span>
+          <input type="number" class="item-qty cantidad" name="MalteadaCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="item-row">
+          <label class="item-name"><input type="checkbox" class="item-check check-plato" name="GaseosaAgua" value="Gaseosa / Agua en botella" onchange="toggleQty(this);toggleDesc(this)"> Gaseosa / Agua en botella</label>
+          <span class="item-price">$4.000</span>
+          <input type="number" class="item-qty cantidad" name="GaseosaAguaCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="item-desc">Club Colombia 400ml o agua en botella</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══ DETALLES DEL CLIENTE ═══ -->
+  <div class="section-divider">
+    <span>Tu pedido</span>
+  </div>
+
+  <div class="form-card">
+    <div class="form-card-header">📝 Tus Datos</div>
+
+    <div class="form-field">
+      <label class="form-label">👤 Nombre</label>
+      <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre completo" class="form-input">
+    </div>
+
+    <div class="form-field">
+      <label class="form-label">📞 WhatsApp</label>
+      <input type="tel" id="telefono" name="telefono" required placeholder="Ej: 3001234567" class="form-input">
+    </div>
+
+    <div class="form-field">
+      <label class="form-label">📦 Tipo de entrega</label>
+      <select id="tipoEntrega" name="tipoEntrega" required onchange="mostrarEntrega()" class="form-input">
+        <option value="">-- Selecciona --</option>
+        <option value="Recoger en el local">Recoger en el local</option>
+        <option value="A domicilio">A domicilio</option>
+      </select>
+    </div>
+
+    <div class="form-field" id="direccionField" style="display:none;">
+      <div class="aviso-domicilio">🛵 El costo del domicilio varía según la dirección (desde $6.000 hasta $12.000). Te lo confirmamos por WhatsApp antes de preparar tu pedido.</div>
+      <label class="form-label">📍 Dirección</label>
+      <input type="text" id="direccion" name="direccion" placeholder="Escribe tu dirección completa" class="form-input">
+    </div>
+
+    <div class="form-field">
+      <label class="form-label">💰 Método de pago</label>
+      <select id="tipoPago" name="tipoPago" required onchange="mostrarPago()" class="form-input">
+        <option value="">-- Selecciona --</option>
+        <option value="Efectivo">Efectivo</option>
+        <option value="Nequi">Nequi</option>
+        <option value="Daviplata">Daviplata</option>
+        <option value="Llave">Llave</option>
+        <option value="Transferencia Bancolombia">Transferencia Bancolombia</option>
+      </select>
+    </div>
+
+    <div class="form-field" id="efectivoField" style="display:none;">
+      <label class="form-label">💵 ¿Con cuánto pagará?</label>
+      <p class="form-hint" style="margin-bottom:7px;">Esto ayuda a preparar el cambio correcto 🙏</p>
+      <input type="text" id="efectivoCliente" name="efectivoMonto" placeholder="Ej: 50.000" class="form-input">
+    </div>
+
+    <div class="form-field" id="infoPago" style="display:none;">
+      <div id="infoNequi" class="transfer-box">
+        <p><strong>📱 Nequi / Llave</strong></p>
+        <p>📲 <strong>321 978 0565</strong></p>
+        <small>⚠️ POR FAVOR ENVIAR EL PANTALLAZO DE LA TRANSFERENCIA POR WHATSAPP</small>
+      </div>
+      <div id="infoDaviplata" class="transfer-box">
+        <p><strong>📱 Daviplata</strong></p>
+        <p>📲 <strong>320 650 3184</strong></p>
+        <small>⚠️ POR FAVOR ENVIAR EL PANTALLAZO DE LA TRANSFERENCIA POR WHATSAPP</small>
+      </div>
+      <div id="infoBanco" class="transfer-box">
+        <p><strong>🏦 Bancolombia Ahorros</strong></p>
+        <p>Cuenta: <strong>606-485348-36</strong></p>
+        <small>⚠️ POR FAVOR ENVIAR EL PANTALLAZO DE LA TRANSFERENCIA POR WHATSAPP</small>
+      </div>
+    </div>
+
+    <div class="form-field">
+      <label class="form-label">📒 Comentarios / Especificaciones</label>
+      <textarea id="especificaciones" name="especificaciones" placeholder="Ej: sin cebolla, sin salsas, término de cocción..." rows="3" class="form-input" style="resize:vertical;"></textarea>
+    </div>
+
+  </div>
+
+  <!-- ═══ TOTAL ═══ -->
+  <div class="section-divider">
+    <span>Total</span>
+  </div>
+
+  <div class="total-card">
+    <div class="total-display">
+      <span class="total-label">Total del pedido</span>
+      <span id="total">$0</span>
+    </div>
+    <input type="hidden" name="totalPedido" id="totalPedido">
+    <label class="total-consent">
+      <input type="checkbox" id="confirmPedido" required>
+      ✅ Autorizo el tratamiento de mis datos personales para gestionar este pedido.
+    </label>
+    <button type="submit" class="btn-enviar" id="btnEnviar">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.118 1.526 5.856L0 24l6.341-1.51A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.007-1.373l-.36-.213-3.727.887.917-3.619-.234-.372A9.818 9.818 0 1112 21.818z"/></svg>
+      Enviar Pedido por WhatsApp
+    </button>
+  </div>
+
+</form>
+
+<div class="footer">
+  <p>© 2025 Filette Hamburguesas &amp; Carnes · @Filette_burger</p>
+  <p>Menú digital desarrollado por Aimax Studio</p>
+</div>
+
+<script src="scrip.js"></script>
+</body>
+</html>
